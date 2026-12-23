@@ -1,0 +1,72 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+}
+
+
+.app {
+  min-height: 100vh;
+}
+
+
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 50px;
+  background: white;
+}
+
+
+nav button {
+  margin-left: 10px;
+}
+
+
+main {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+
+main button {
+  padding: 15px 30px;
+  font-size: 18px;
+}
+
+/* CyberPrep AI Markdown Formatting */
+
+.markdown-content {
+  text-align: left;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3 {
+  text-align: left;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.markdown-content p {
+  text-align: left;
+  margin: 10px 0;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  text-align: left;
+  padding-left: 30px;
+  margin: 10px 0;
+}
+
+.markdown-content li {
+  text-align: left;
+  margin-bottom: 6px;
+}
+
+.markdown-content hr {
+  margin: 20px 0;
+}
