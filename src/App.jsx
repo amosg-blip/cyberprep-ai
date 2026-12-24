@@ -6,6 +6,9 @@ function App() {
   const [message, setMessage] = useState("");
   const [response, setResponse] = useState("");
   const [quiz, setQuiz] = useState(null);
+  const [practiceAnswer, setPracticeAnswer] = useState("");
+  const [practiceSubmitted, setPracticeSubmitted] = useState(false);
+  const [practiceLoading, setPracticeLoading] = useState(false);
   const [chatHistory, setChatHistory] = useState([]);
   const [loading, setLoading] = useState(false);
 
@@ -20,14 +23,21 @@ function App() {
   const [totalAnswered, setTotalAnswered] = useState(0);
 
   const loadQuiz = async () => {
-    try {
-      const res = await fetch("https://cyberprep-ai-backend.onrender.com/quiz");
-      const data = await res.json();
-      setQuiz(data);
-    } catch (error) {
-      console.error("Quiz error:", error);
-    }
-  };
+  try {
+    const res = await fetch("https://cyberprep-ai-backend.onrender.com/quiz");
+    const data = await res.json();
+
+    setQuiz(data);
+    setPracticeAnswer("");
+    setPracticeSubmitted(false);
+  } catch (error) {
+    console.error("Quiz error:", error);
+  }
+};
+
+const submitPracticeAnswer = () => {
+  setPracticeSubmitted(true);
+};
 
   const sendMessage = async () => {
     if (!message.trim() || loading) return;
@@ -261,15 +271,53 @@ function App() {
       </button>
 
       {quiz && (
-        <div>
-          <h3>Quiz Question</h3>
-          <p>{quiz.question}</p>
+  <div>
+    <h3>Quiz Question</h3>
+    <p>{quiz.question}</p>
 
-          {quiz.choices.map((choice, index) => (
-            <div key={index}>{choice}</div>
-          ))}
-        </div>
-      )}
+    {quiz.choices.map((choice, index) => (
+      <div key={index}>
+        <label>
+          <input
+            type="radio"
+            name="practice-quiz"
+            value={choice}
+            checked={practiceAnswer === choice}
+            onChange={() => setPracticeAnswer(choice)}
+            disabled={practiceSubmitted}
+          />
+          {" "}{choice}
+        </label>
+      </div>
+    ))}
+
+    {!practiceSubmitted && (
+      <button
+        onClick={submitPracticeAnswer}
+        disabled={!practiceAnswer}
+      >
+        Submit Answer
+      </button>
+    )}
+
+    {practiceSubmitted && (
+      <div>
+        <h3>
+          {practiceAnswer === quiz.answer
+            ? "Correct! Great job!"
+            : "Not quite. Keep learning!"}
+        </h3>
+
+        <p><strong>Correct Answer:</strong> {quiz.answer}</p>
+        <p><strong>Explanation:</strong> {quiz.explanation}</p>
+
+        <button onClick={loadQuiz}>
+          Next Question
+        </button>
+      </div>
+    )}
+  </div>
+)}
     </div>
   );
 }
